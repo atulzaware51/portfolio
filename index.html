@@ -1,0 +1,898 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Atul Vivek Zaware - Computer Engineering Student, Full-Stack Developer and AI Engineer. Explore my projects, skills and experience.">
+    <title>Atul Vivek Zaware | Developer Portfolio</title>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --dark: #111827;
+            --text: #374151;
+            --muted: #6b7280;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --border: #e5e7eb;
+            --card: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: min(1100px, 90%);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(255,255,255,0.97);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            min-height: 72px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+            border: none;
+            background: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.2s;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            color: var(--primary);
+            background: white;
+        }
+
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 110px 0 100px;
+            background: white;
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .availability {
+            display: inline-block;
+            background: #ecfdf5;
+            color: #047857;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            color: var(--dark);
+            font-size: clamp(36px, 6vw, 62px);
+            line-height: 1.15;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero h2 {
+            font-size: clamp(19px, 3vw, 25px);
+            color: var(--muted);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 22px;
+            margin-top: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* COMMON SECTIONS */
+        section {
+            padding: 85px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 40px;
+        }
+
+        .section-heading small {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .section-heading h2 {
+            color: var(--dark);
+            font-size: 34px;
+            margin-top: 5px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        /* ABOUT */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 45px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 17px;
+        }
+
+        .info-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .info-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .info-item:last-child {
+            border: none;
+        }
+
+        .info-item strong {
+            color: var(--dark);
+            display: block;
+            font-size: 13px;
+        }
+
+        .info-item span {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* EXPERIENCE */
+        .experience-list {
+            display: grid;
+            gap: 20px;
+        }
+
+        .experience-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .experience-card h3 {
+            color: var(--dark);
+            font-size: 19px;
+        }
+
+        .experience-card .company {
+            color: var(--primary);
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .experience-card .date {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .experience-card ul {
+            padding-left: 20px;
+            margin-top: 12px;
+        }
+
+        .experience-card li {
+            margin-bottom: 6px;
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 27px;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .project-number {
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .project-card h3 {
+            color: var(--dark);
+            font-size: 21px;
+            margin: 10px 0;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .project-link {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 23px;
+            border-radius: 10px;
+        }
+
+        .skill-card h3 {
+            color: var(--dark);
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* EDUCATION */
+        .education-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .education-card h3 {
+            color: var(--dark);
+        }
+
+        .education-card p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .cgpa {
+            display: inline-block;
+            background: #eff6ff;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 5px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        /* CONTACT */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .contact-content h2 {
+            font-size: 35px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .contact-content p {
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .contact-details a {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111827;
+            color: #d1d5db;
+            text-align: center;
+            padding: 25px 10px;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: white;
+                border-bottom: 1px solid var(--border);
+                padding: 20px 5%;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .about-grid,
+            .projects-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            section {
+                padding: 65px 0;
+            }
+
+            .section-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <nav class="container">
+        <a href="#home" class="logo">Atul<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<main>
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="availability">● Open to Internship Opportunities</div>
+
+            <h1>Hello, I'm <span>Atul Vivek Zaware</span></h1>
+
+            <h2>Computer Engineering Student | Full-Stack Developer | AI Enthusiast</h2>
+
+            <p>
+                I build practical software applications and AI-powered solutions.
+                My interests include full-stack development, Generative AI,
+                Retrieval-Augmented Generation, machine learning, and cloud deployment.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+
+            <div class="social-links">
+                <a href="https://github.com/atulzaware51" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="mailto:atulzaware1411@email.com">Email ↗</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Introduction</small>
+            <h2>About Me</h2>
+            <p>A little about my background and interests.</p>
+        </div>
+
+        <div class="about-grid">
+
+            <div class="about-text">
+                <p>
+                    I am a third-year Computer Engineering student at
+                    Dr. Babasaheb Ambedkar Technological University (DBATU),
+                    passionate about software development and Artificial Intelligence.
+                </p>
+
+                <p>
+                    I enjoy transforming ideas into working applications.
+                    I have developed projects involving AI assistants, RAG,
+                    knowledge graphs, machine learning, and web development.
+                </p>
+
+                <p>
+                    I also have hands-on experience managing a website and
+                    server operations at the DBATU Incubation Center.
+                    I am continuously improving my technical and problem-solving skills.
+                </p>
+
+                <p>
+                    My long-term goal is to become a skilled AI Engineer
+                    and build useful, reliable technology products.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-item">
+                    <strong>Name</strong>
+                    <span>Atul Vivek Zaware</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Location</strong>
+                    <span>Mahad, Maharashtra, India</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>University</strong>
+                    <span>DBATU</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Degree</strong>
+                    <span>B.Tech Computer Engineering</span>
+                </div>
+
+                <div class="info-item">
+                    <strong>Career Interest</strong>
+                    <span>AI Engineering & Full-Stack Development</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background:#f1f5f9;">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My Journey</small>
+            <h2>Experience</h2>
+            <p>My professional and practical experience.</p>
+        </div>
+
+        <div class="experience-list">
+
+            <article class="experience-card">
+                <h3>Full-Stack Developer Intern</h3>
+                <div class="company">DBATU Incubation Center</div>
+                <div class="date">Present</div>
+
+                <ul>
+                    <li>Manage and maintain the incubation center's website.</li>
+                    <li>Handle server operations, including deployment, configuration, monitoring, and troubleshooting.</li>
+                    <li>Resolve website and server-related issues and assist with technical maintenance and improvements.</li>
+                </ul>
+            </article>
+
+            <article class="experience-card">
+                <h3>Cyber Security Intern</h3>
+                <div class="company">Intern Vision Technology Pvt. Ltd.</div>
+                <div class="date">November 2025 – January 2026</div>
+
+                <ul>
+                    <li>Successfully completed a Cyber Security internship with practical exposure to real-time industrial projects.</li>
+                    <li>Contributed to assigned projects and developed problem-solving and technical skills.</li>
+                    <li>Received an Internship Completion Certificate, Industrial Training Certificate, and Letter of Recommendation.</li>
+                </ul>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>My Work</small>
+            <h2>Featured Projects</h2>
+            <p>Some of the applications and projects I have developed.</p>
+        </div>
+
+        <div class="projects-grid">
+
+            <article class="project-card">
+                <div class="project-number">PROJECT 01</div>
+                <h3>GraphSheet AI</h3>
+
+                <p>
+                    An AI-powered data assistant that combines RAG,
+                    knowledge graphs, and Text-to-SQL to help users
+                    interact with and understand structured and unstructured data.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">FastAPI</span>
+                    <span class="tag">React</span>
+                    <span class="tag">RAG</span>
+                    <span class="tag">ChromaDB</span>
+                    <span class="tag">NetworkX</span>
+                    <span class="tag">AWS</span>
+                    <span class="tag">Docker</span>
+                </div>
+
+                <a class="project-link" href="https://graph-rag-ai-one.vercel.app" target="_blank" rel="noopener noreferrer">
+                    Live Application ↗
+                </a>
+                <br><br>
+                <a class="project-link" href="https://github.com/atulzaware51/graph-rag-ai" target="_blank" rel="noopener noreferrer">
+                    GitHub Repository ↗
+                </a>
+            </article>
+
+            <article class="project-card">
+                <div class="project-number">PROJECT 02</div>
+                <h3>AI Skill Gap Finder</h3>
+
+                <p>
+                    A career-oriented application designed to help users
+                    identify skill gaps and understand the skills needed
+                    for their career development.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">AI/ML</span>
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">Web Development</span>
+                </div>
+
+                <a class="project-link" href="https://github.com/atulzaware51" target="_blank" rel="noopener noreferrer">
+                    Explore on GitHub ↗
+                </a>
+            </article>
+
+            <article class="project-card">
+                <div class="project-number">PROJECT 03</div>
+                <h3>Telecom Customer Churn Prediction</h3>
+
+                <p>
+                    A machine-learning project focused on customer data
+                    analysis and predicting customer churn using
+                    classification algorithms.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">NumPy</span>
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">Streamlit</span>
+                </div>
+
+                <a class="project-link" href="https://github.com/atulzaware51" target="_blank" rel="noopener noreferrer">
+                    Explore on GitHub ↗
+                </a>
+            </article>
+
+            <article class="project-card">
+                <div class="project-number">PROJECT 04</div>
+                <h3>Blockchain-Based E-Voting System</h3>
+
+                <p>
+                    A secure web-based voting prototype developed with
+                    Flask and OTP authentication workflows.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Flask</span>
+                </div>
+
+                <a class="project-link" href="https://github.com/atulzaware51" target="_blank" rel="noopener noreferrer">
+                    Explore on GitHub ↗
+                </a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:#f1f5f9;">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Technical Expertise</small>
+            <h2>My Skills</h2>
+            <p>Technologies and tools I have worked with.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+                <p>Python, JavaScript, C, C++, Java, SQL</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Frontend Development</h3>
+                <p>HTML, CSS, React, Bootstrap, Tailwind CSS</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Backend Development</h3>
+                <p>FastAPI, Flask, REST APIs</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>AI & Machine Learning</h3>
+                <p>RAG, Generative AI, ChromaDB, NetworkX, Scikit-learn</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Data Analysis</h3>
+                <p>Python, Pandas, NumPy, Excel, Data Visualization</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Cloud & DevOps</h3>
+                <p>AWS, Docker, Linux, Git, GitHub, Vercel</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <div class="container">
+
+        <div class="section-heading">
+            <small>Academic Background</small>
+            <h2>Education</h2>
+        </div>
+
+        <div class="education-card">
+            <h3>Bachelor of Technology – Computer Engineering</h3>
+            <p>Dr. Babasaheb Ambedkar Technological University (DBATU)</p>
+            <p>Currently pursuing | Expected Graduation: 2028</p>
+            <span class="cgpa">CGPA: 8.04</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+
+        <div class="contact-content">
+            <div class="section-heading">
+                <small>Get In Touch</small>
+            </div>
+
+            <h2>Let's Work Together</h2>
+
+            <p>
+                I am interested in internship opportunities, software
+                development projects, AI engineering, and collaborating
+                on meaningful technology solutions.
+            </p>
+
+            <a href="mailto:atulzaware1411@email.com" class="btn btn-primary">
+                Send Me an Email
+            </a>
+
+            <div class="contact-details">
+                <a href="mailto:atulzaware1411@email.com">Email Me</a>
+                <a href="https://github.com/atulzaware51" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <p>© <span id="year"></span> Atul Vivek Zaware. All Rights Reserved.</p>
+    <p>Designed and developed with HTML, CSS and JavaScript.</p>
+</footer>
+
+<script>
+    // Mobile navigation
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", function () {
+        const isOpen = navLinks.classList.toggle("active");
+        menuBtn.setAttribute("aria-expanded", isOpen);
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close menu after clicking a navigation link
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.textContent = "☰";
+        });
+    });
+
+    // Dynamic copyright year
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
